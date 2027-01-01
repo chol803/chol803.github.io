@@ -67,10 +67,20 @@ html[data-lang=en] .ko,html[data-lang=ko] .en{display:none}
 .fig:hover{border-color:var(--link)}
 dialog{padding:0;border:0;border-radius:8px;background:#fff;max-width:94vw;max-height:94vh}
 dialog::backdrop{background:rgba(0,0,0,.75)}
-dialog img{display:block;max-width:94vw;max-height:92vh;cursor:zoom-out}
+dialog.box img{display:block;max-width:94vw;max-height:92vh;cursor:zoom-out}
 .news{list-style:none;padding:0!important} .news li{display:grid;grid-template-columns:78px 1fr;gap:12px;margin-bottom:8px} .news time{color:var(--soft);font-variant-numeric:tabular-nums}
 .card{background:var(--card);border-radius:10px;padding:16px 18px;margin-bottom:16px;box-shadow:0 1px 4px rgba(0,0,0,.14)}
 .card h3{margin:0 0 3px;font-size:18px;line-height:1.3;color:var(--link)} .card p{margin:0 0 6px} .card .m{color:var(--soft);font-size:15px} .wide{margin-top:12px} .card .cap{margin:6px 0 0;font-size:14px;color:var(--soft)} .duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px} .card .duo{margin-bottom:0} @media(max-width:600px){.card .duo{grid-template-columns:1fr}} .wide .fig{aspect-ratio:auto;padding:0} .wide .fig img{height:auto} .card .r{margin:10px 0 2px} .card ul{margin:0 0 10px;padding-left:22px} .card li{margin-bottom:2px} .card p:last-child{margin-bottom:0} .card .kw{font-size:14.500px;font-style:italic;margin:0}
+.yr{margin-bottom:34px;container-type:inline-size;--g:5px} .yr h2 small{margin-left:8px;font-size:15px;font-weight:400;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-flow:dense;gap:var(--g);grid-auto-rows:calc((100cqw - 2*var(--g))/3)}
+.tile{position:relative;display:block;min-width:0;padding:0;border:0;background:var(--card);overflow:hidden;cursor:pointer}
+.tile.w{grid-column:span 2} .tile.t{grid-row:span 2} .tile.x{grid-column:span 3}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:filter .15s} .tile:hover img{filter:brightness(.82)}
+.tile:focus-visible{outline:3px solid var(--link);outline-offset:1px}
+.view{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;border-radius:0;background:rgba(0,0,0,.92);color:#fff}
+.view .stage{position:absolute;inset:16px 64px 52px;display:flex;align-items:center;justify-content:center} .view .stage>*{max-width:100%;max-height:100%;object-fit:contain}
+.view p{position:absolute;left:0;right:0;bottom:14px;margin:0;text-align:center;font-size:15px}
+.view button:focus:not(:focus-visible){outline:0} .view button{position:absolute;border:0;background:none;color:#fff;font-size:42px;line-height:1;cursor:pointer;width:56px;height:72px} .view .prev{left:4px;top:calc(50% - 36px)} .view .next{right:4px;top:calc(50% - 36px)} .view .shut{right:4px;top:4px;height:52px;font-size:34px}
 @media (max-width:760px){
  .wrap{grid-template-columns:1fr;gap:28px;padding:32px 18px 48px}
  .side{position:static} .lang{right:14px;top:10px} .photo{width:148px;height:148px;font-size:42px}
@@ -78,6 +88,7 @@ dialog img{display:block;max-width:94vw;max-height:92vh;cursor:zoom-out}
  .nav{border-block:1px solid var(--line);padding:9px 0!important}
  .duo{grid-template-columns:1fr} .pub{grid-template-columns:1fr;gap:10px} .fig{aspect-ratio:auto} .fig img{height:auto}
  .mail{white-space:normal}
+ .yr{--g:3px} .view .stage{inset:56px 0 64px} .view .prev,.view .next{width:44px;text-shadow:0 0 4px #000} .yr h2 small{display:block;margin:2px 0 0}
 }
 </style>
 </head>
@@ -97,6 +108,7 @@ dialog img{display:block;max-width:94vw;max-height:92vh;cursor:zoom-out}
   <ul class="nav">
     <li><a href="#home"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.500 12 4l9 7.500M5.500 9.500V20h13V9.500M10 20v-6h4v6"/></svg><span class="en">Home</span><span class="ko" lang="ko">홈</span></a></li>
     <li><a href="#projects"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.500h6l2 2.500h10v10.500H3z"/></svg><span class="en">Projects</span><span class="ko" lang="ko">프로젝트</span></a></li>
+    <li><a href="#life"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5h4l1.700-2.500h6.600L17 7.500h4V19.500H3z"/><circle cx="12" cy="13" r="3.800"/></svg><span class="en">Life</span><span class="ko" lang="ko">라이프</span></a></li>
   </ul>
   <button class="mode" type="button"><span class="en">Light / Dark</span><span class="ko" lang="ko">밝게 / 어둡게</span></button>
 </header>
@@ -171,9 +183,76 @@ dialog img{display:block;max-width:94vw;max-height:92vh;cursor:zoom-out}
   <article class="card"><h3><span class="en">Simulink-Based Development of a Fixed-Wing UAV Flight Dynamics Simulator</span><span class="ko" lang="ko">Simulink 기반 고정익 UAV 비행 동역학 시뮬레이터 개발</span></h3><p class="m"><span class="en">Fall 2024 | Capstone Design, Shinhan University</span><span class="ko" lang="ko">2024년 2학기 | 캡스톤디자인, 신한대학교</span></p><ul><li><span class="en">Real-time simulator integrating the equations of motion and an aerodynamic model</span><span class="ko" lang="ko">운동방정식과 공력 모델을 통합한 실시간 시뮬레이터 구현</span></li><li><span class="en">Flown live with a joystick and throttle as the control input</span><span class="ko" lang="ko">조이스틱과 스로틀을 입력으로 연결해 직접 조종하며 비행</span></li></ul><div class="wide"><button class="fig anim" type="button" data-full="3" aria-label="Animation of the fixed-wing UAV flight simulator flown with a joystick: cockpit view, instruments, map, flight path and state plots" data-en="Animation of the fixed-wing UAV flight simulator flown with a joystick: cockpit view, instruments, map, flight path and state plots" data-ko="조이스틱으로 조종하는 고정익 UAV 비행 시뮬레이터의 움직이는 그림: 조종석 화면, 계기, 지도, 비행 경로, 상태 그래프"><picture><source type="image/avif" srcset="img/sim.avif"><img src="img/sim.webp" width="1920" height="1028" alt="Animation of the fixed-wing UAV flight simulator flown with a joystick: cockpit view, instruments, map, flight path and state plots" loading="lazy"></picture></button><p class="cap"><span class="en">Shown at 12x speed. Click to enlarge.</span><span class="ko" lang="ko">12배속 재생. 누르면 크게 볼 수 있습니다.</span></p></div></article><article class="card"><h3><span class="en">7th Kookmin University Autonomous Driving Contest</span><span class="ko" lang="ko">제7회 국민대학교 자율주행 경진대회</span></h3><p class="m"><span class="en">2024 | <strong>Finalist</strong> | Hosted by Kookmin University, organized by Xytron</span><span class="ko" lang="ko">2024 | <strong>본선 진출</strong> | 주최 국민대학교, 주관 자이트론</span></p><p class="r"><b><span class="en">Role</span><span class="ko" lang="ko">담당 역할</span></b></p><ul><li><span class="en">Implementation of lane detection logic</span><span class="ko" lang="ko">차선 인식 로직 구현</span></li><li><span class="en">Implementation of the controller</span><span class="ko" lang="ko">제어기 구현</span></li><li><span class="en">Implementation of ArUco marker recognition and decision logic</span><span class="ko" lang="ko">ArUco 마커 인식 및 판단 로직 구현</span></li></ul><div class="wide"><button class="fig" type="button" aria-label="1/10-scale autonomous car with ArUco markers and the practice track with cones and a traffic light" data-en="1/10-scale autonomous car with ArUco markers and the practice track with cones and a traffic light" data-ko="ArUco 마커를 붙인 1/10 크기 자율주행차와 콘, 신호등이 있는 연습 트랙"><img src="img/contest.webp" width="2820" height="1050" alt="1/10-scale autonomous car with ArUco markers and the practice track with cones and a traffic light" loading="lazy"></button></div></article></section>
 </div>
 
+<div data-page="life" hidden>
+<section class="yr"><h2>2026 <small><span class="en">M.S. at Kookmin University</span><span class="ko" lang="ko">국민대학교 대학원 석사과정</span></small></h2><div class="grid">
+<button class="tile" type="button" aria-label="At the summit of Mindungsan" data-en="At the summit of Mindungsan" data-ko="민둥산 정상에서" data-cen="Nov 2026" data-cko="2026년 11월" data-full="img/life/ms10.webp"><img src="img/life/ms10-t.webp" width="600" height="600" alt="At the summit of Mindungsan" loading="lazy"></button>
+<button class="tile" type="button" aria-label="Silver grass in the sun" data-en="Silver grass in the sun" data-ko="억새밭" data-cen="Nov 2026" data-cko="2026년 11월" data-full="img/life/ms09.webp"><img src="img/life/ms09-t.webp" width="600" height="600" alt="Silver grass in the sun" loading="lazy"></button>
+<button class="tile" type="button" aria-label="Incheon Pentaport Rock Festival" data-en="Incheon Pentaport Rock Festival" data-ko="인천 펜타포트 락 페스티벌" data-cen="Aug 2026" data-cko="2026년 8월" data-full="img/life/ms08.webp"><img src="img/life/ms08-t.webp" width="600" height="600" alt="Incheon Pentaport Rock Festival" loading="lazy"></button>
+<button class="tile w" type="button" aria-label="At a stream" data-en="At a stream" data-ko="냇가에서" data-cen="May 2026" data-cko="2026년 5월" data-full="img/life/ms07.webp"><img src="img/life/ms07-t.webp" width="1210" height="600" alt="At a stream" loading="lazy"></button>
+<button class="tile" type="button" aria-label="Field of canola flowers" data-en="Field of canola flowers" data-ko="유채꽃밭" data-cen="Apr 2026" data-cko="2026년 4월" data-full="img/life/ms06.webp"><img src="img/life/ms06-t.webp" width="600" height="600" alt="Field of canola flowers" loading="lazy"></button>
+</div></section>
+<section class="yr"><h2>2025 <small><span class="en">Graduated from Shinhan University, started the M.S. at Kookmin University</span><span class="ko" lang="ko">신한대학교 졸업, 국민대학교 대학원 석사과정 시작</span></small></h2><div class="grid">
+<button class="tile" type="button" aria-label="On a beach at sunset" data-en="On a beach at sunset" data-ko="노을 지는 해변에서" data-cen="Aug 2025" data-cko="2025년 8월" data-full="img/life/ms05.webp"><img src="img/life/ms05-t.webp" width="600" height="600" alt="On a beach at sunset" loading="lazy"></button>
+<button class="tile" type="button" aria-label="Concert" data-en="Concert" data-ko="콘서트" data-cen="May 2025" data-cko="2025년 5월" data-full="img/life/ms04.webp"><img src="img/life/ms04-t.webp" width="600" height="600" alt="Concert" loading="lazy"></button>
+<button class="tile" type="button" aria-label="YB concert" data-en="YB concert" data-ko="YB 콘서트" data-cen="Apr 2025" data-cko="2025년 4월" data-full="img/life/ms03.webp"><img src="img/life/ms03-t.webp" width="600" height="600" alt="YB concert" loading="lazy"></button>
+<button class="tile" type="button" aria-label="By the sea" data-en="By the sea" data-ko="바닷가에서" data-cen="Apr 2025" data-cko="2025년 4월" data-full="img/life/ms02.webp"><img src="img/life/ms02-t.webp" width="600" height="600" alt="By the sea" loading="lazy"></button>
+<button class="tile" type="button" aria-label="Fishing from the rocks" data-en="Fishing from the rocks" data-ko="바위 위에서 낚시" data-cen="Mar 2025" data-cko="2025년 3월" data-full="img/life/ms01.webp"><img src="img/life/ms01-t.webp" width="600" height="600" alt="Fishing from the rocks" loading="lazy"></button>
+<button class="tile" type="button" aria-label="College graduation" data-en="College graduation" data-ko="학부 졸업식" data-cen="Feb 2025" data-cko="2025년 2월" data-full="img/life/uni207.webp"><img src="img/life/uni207-t.webp" width="600" height="600" alt="College graduation" loading="lazy"></button>
+</div></section>
+<section class="yr"><h2>2024 <small><span class="en">Fourth year at Shinhan University</span><span class="ko" lang="ko">신한대학교 4학년</span></small></h2><div class="grid">
+<button class="tile w" type="button" aria-label="With friends on the slopes" data-en="With friends on the slopes" data-ko="스키장에서 친구들과" data-cen="Dec 2024" data-cko="2024년 12월" data-full="img/life/uni206.webp"><img src="img/life/uni206-t.webp" width="1210" height="600" alt="With friends on the slopes" loading="lazy"></button>
+<button class="tile" type="button" aria-label="Night skiing" data-en="Night skiing" data-ko="밤 스키" data-cen="Jan 2024" data-cko="2024년 1월" data-full="img/life/uni205.webp"><img src="img/life/uni205-t.webp" width="600" height="600" alt="Night skiing" loading="lazy"></button>
+</div></section>
+<section class="yr"><h2>2023 <small><span class="en">Third year at Shinhan University</span><span class="ko" lang="ko">신한대학교 3학년</span></small></h2><div class="grid">
+<button class="tile x" type="button" aria-label="Car circling on an empty lot" data-en="Car circling on an empty lot" data-ko="공터에서 차로 원을 그리는 장면" data-cen="2023" data-cko="2023년" data-full="img/life/uni204.webp"><picture><source type="image/avif" srcset="img/life/uni204.avif"><img src="img/life/uni204.webp" width="502" height="282" alt="Car circling on an empty lot" loading="lazy"></picture></button>
+<button class="tile w" type="button" aria-label="Sky bikes over the sea" data-en="Sky bikes over the sea" data-ko="바다 위 하늘자전거" data-cen="2023" data-cko="2023년" data-full="img/life/uni203.webp"><picture><source type="image/avif" srcset="img/life/uni203.avif"><img src="img/life/uni203.webp" width="594" height="334" alt="Sky bikes over the sea" loading="lazy"></picture></button>
+<button class="tile t" type="button" aria-label="Ski jump that ends in a fall" data-en="Ski jump that ends in a fall" data-ko="스키 점프를 하다 넘어지는 장면" data-cen="2023" data-cko="2023년" data-full="img/life/uni202.webp"><picture><source type="image/avif" srcset="img/life/uni202.avif"><img src="img/life/uni202.webp" width="334" height="594" alt="Ski jump that ends in a fall" loading="lazy"></picture></button>
+<button class="tile w" type="button" aria-label="Engine lab" data-en="Engine lab" data-ko="자동차 엔진 실습실" data-cen="Jun 2023" data-cko="2023년 6월" data-full="img/life/uni201.webp"><img src="img/life/uni201-t.webp" width="1210" height="600" alt="Engine lab" loading="lazy"></button>
+</div></section>
+<section class="yr"><h2>2022 <small><span class="en">Military service, discharged in August</span><span class="ko" lang="ko">군 복무, 8월 전역</span></small></h2><div class="grid">
+<button class="tile" type="button" aria-label="Framed discharge photo" data-en="Framed discharge photo" data-ko="전역 기념 액자" data-cen="Sep 2022" data-cko="2022년 9월" data-full="img/life/mil11.webp"><img src="img/life/mil11-t.webp" width="600" height="600" alt="Framed discharge photo" loading="lazy"></button>
+<button class="tile" type="button" aria-label="Tossed in the air on discharge" data-en="Tossed in the air on discharge" data-ko="전역 헹가래" data-cen="Military service" data-cko="군 복무" data-full="img/life/mil10.webp"><img src="img/life/mil10-t.webp" width="600" height="600" alt="Tossed in the air on discharge" loading="lazy"></button>
+<button class="tile" type="button" aria-label="In front of the bat statue" data-en="In front of the bat statue" data-ko="박쥐 동상 앞에서" data-cen="Aug 2022" data-cko="2022년 8월" data-full="img/life/mil09.webp"><img src="img/life/mil09-t.webp" width="600" height="600" alt="In front of the bat statue" loading="lazy"></button>
+<button class="tile" type="button" aria-label="In the barracks" data-en="In the barracks" data-ko="생활관에서" data-cen="Aug 2022" data-cko="2022년 8월" data-full="img/life/mil08.webp"><img src="img/life/mil08-t.webp" width="600" height="600" alt="In the barracks" loading="lazy"></button>
+<button class="tile" type="button" aria-label="After a game of futsal" data-en="After a game of futsal" data-ko="풋살을 하고 나서" data-cen="Aug 2022" data-cko="2022년 8월" data-full="img/life/mil07.webp"><img src="img/life/mil07-t.webp" width="600" height="600" alt="After a game of futsal" loading="lazy"></button>
+<button class="tile" type="button" aria-label="Packing a parachute" data-en="Packing a parachute" data-ko="낙하산을 포장하는 모습" data-cen="Aug 2022" data-cko="2022년 8월" data-full="img/life/mil06.webp"><img src="img/life/mil06-t.webp" width="600" height="600" alt="Packing a parachute" loading="lazy"></button>
+<button class="tile" type="button" aria-label="With comrades at the range" data-en="With comrades at the range" data-ko="사격장에서 전우들과" data-cen="Feb 2022" data-cko="2022년 2월" data-full="img/life/mil05.webp"><img src="img/life/mil05-t.webp" width="600" height="600" alt="With comrades at the range" loading="lazy"></button>
+<button class="tile w" type="button" aria-label="With comrades in training" data-en="With comrades in training" data-ko="훈련 중 전우들과" data-cen="Jan 2022" data-cko="2022년 1월" data-full="img/life/mil04.webp"><img src="img/life/mil04-t.webp" width="1210" height="600" alt="With comrades in training" loading="lazy"></button>
+</div></section>
+<section class="yr"><h2>2021 <small><span class="en">Start of military service</span><span class="ko" lang="ko">군 복무 시작</span></small></h2><div class="grid">
+<button class="tile" type="button" aria-label="Airborne basic and parachute rigger certificates" data-en="Airborne basic and parachute rigger certificates" data-ko="공수기본, 낙포정비 자격증" data-cen="Jul 2021" data-cko="2021년 7월" data-full="img/life/mil03.webp" style="grid-area:1/1/2/2"><img src="img/life/mil03-t.webp" width="600" height="600" alt="Airborne basic and parachute rigger certificates" loading="lazy"></button>
+<button class="tile" type="button" aria-label="Thumbs up during a march" data-en="Thumbs up during a march" data-ko="행군 중 엄지를 든 모습" data-cen="Military service" data-cko="군 복무" data-full="img/life/mil02.webp" style="grid-area:2/1/3/2"><img src="img/life/mil02-t.webp" width="600" height="600" alt="Thumbs up during a march" loading="lazy"></button>
+<button class="tile t" type="button" aria-label="Wearing a parachute" data-en="Wearing a parachute" data-ko="낙하산을 멘 모습" data-cen="Jul 2021" data-cko="2021년 7월" data-full="img/life/mil01.webp" style="grid-area:1/2/3/3"><img src="img/life/mil01-t.webp" width="600" height="1210" alt="Wearing a parachute" loading="lazy"></button>
+<button class="tile t" type="button" aria-label="After a workout" data-en="After a workout" data-ko="운동하고 나서" data-cen="Jan 2021" data-cko="2021년 1월" data-full="img/life/uni114.webp" style="grid-area:1/3/3/4"><img src="img/life/uni114-t.webp" width="600" height="1210" alt="After a workout" loading="lazy"></button>
+</div></section>
+<section class="yr"><h2>2020 <small><span class="en">Second year at Shinhan University</span><span class="ko" lang="ko">신한대학교 2학년</span></small></h2><div class="grid">
+<button class="tile" type="button" aria-label="In a cap and a mask" data-en="In a cap and a mask" data-ko="모자와 마스크를 쓰고" data-cen="Jul 2020" data-cko="2020년 7월" data-full="img/life/uni113.webp"><img src="img/life/uni113-t.webp" width="600" height="600" alt="In a cap and a mask" loading="lazy"></button>
+<button class="tile" type="button" aria-label="Wearing a helmet" data-en="Wearing a helmet" data-ko="헬멧을 쓰고" data-cen="Jul 2020" data-cko="2020년 7월" data-full="img/life/uni112.webp"><img src="img/life/uni112-t.webp" width="600" height="600" alt="Wearing a helmet" loading="lazy"></button>
+<button class="tile" type="button" aria-label="Working on a car brake" data-en="Working on a car brake" data-ko="브레이크 정비" data-cen="Apr 2020" data-cko="2020년 4월" data-full="img/life/uni111.webp"><img src="img/life/uni111-t.webp" width="600" height="600" alt="Working on a car brake" loading="lazy"></button>
+<button class="tile" type="button" aria-label="With friends at the Sinseondae summit" data-en="With friends at the Sinseondae summit" data-ko="신선대 정상에서 친구들과" data-cen="Apr 2020" data-cko="2020년 4월" data-full="img/life/uni110.webp"><img src="img/life/uni110-t.webp" width="600" height="600" alt="With friends at the Sinseondae summit" loading="lazy"></button>
+<button class="tile w" type="button" aria-label="With friends on a street at night" data-en="With friends on a street at night" data-ko="밤거리에서 친구들과" data-cen="Mar 2020" data-cko="2020년 3월" data-full="img/life/uni109.webp"><img src="img/life/uni109-t.webp" width="1210" height="600" alt="With friends on a street at night" loading="lazy"></button>
+<button class="tile" type="button" aria-label="Low sun over a rocky peak" data-en="Low sun over a rocky peak" data-ko="해가 걸린 바위산" data-cen="Mar 2020" data-cko="2020년 3월" data-full="img/life/uni108.webp"><img src="img/life/uni108-t.webp" width="600" height="600" alt="Low sun over a rocky peak" loading="lazy"></button>
+<button class="tile" type="button" aria-label="Ridgelines from a mountain top" data-en="Ridgelines from a mountain top" data-ko="산 위에서 본 능선" data-cen="Feb 2020" data-cko="2020년 2월" data-full="img/life/uni107.webp"><img src="img/life/uni107-t.webp" width="600" height="600" alt="Ridgelines from a mountain top" loading="lazy"></button>
+<button class="tile" type="button" aria-label="Hiking before dawn on New Year’s Day" data-en="Hiking before dawn on New Year’s Day" data-ko="새해 첫날 새벽 산행" data-cen="Jan 2020" data-cko="2020년 1월" data-full="img/life/uni106.webp"><img src="img/life/uni106-t.webp" width="600" height="600" alt="Hiking before dawn on New Year’s Day" loading="lazy"></button>
+</div></section>
+<section class="yr"><h2>2019 <small><span class="en">First year at Shinhan University</span><span class="ko" lang="ko">신한대학교 1학년</span></small></h2><div class="grid">
+<button class="tile" type="button" aria-label="Pipe work at night" data-en="Pipe work at night" data-ko="야간 배관 공사 현장" data-cen="Dec 2019" data-cko="2019년 12월" data-full="img/life/uni105.webp"><img src="img/life/uni105-t.webp" width="600" height="600" alt="Pipe work at night" loading="lazy"></button>
+<button class="tile" type="button" aria-label="In a machine room full of pipes" data-en="In a machine room full of pipes" data-ko="배관이 지나는 기계실에서" data-cen="Dec 2019" data-cko="2019년 12월" data-full="img/life/uni104.webp"><img src="img/life/uni104-t.webp" width="600" height="600" alt="In a machine room full of pipes" loading="lazy"></button>
+<button class="tile w" type="button" aria-label="Riverside bike path at dusk" data-en="Riverside bike path at dusk" data-ko="해 질 녘 하천 자전거길" data-cen="Nov 2019" data-cko="2019년 11월" data-full="img/life/uni103.webp"><img src="img/life/uni103-t.webp" width="1210" height="600" alt="Riverside bike path at dusk" loading="lazy"></button>
+<button class="tile" type="button" aria-label="Alley under tangled power lines" data-en="Alley under tangled power lines" data-ko="전깃줄이 얽힌 골목" data-cen="Oct 2019" data-cko="2019년 10월" data-full="img/life/uni102.webp"><img src="img/life/uni102-t.webp" width="600" height="600" alt="Alley under tangled power lines" loading="lazy"></button>
+<button class="tile" type="button" aria-label="Alley between traditional Korean houses" data-en="Alley between traditional Korean houses" data-ko="한옥 골목" data-cen="Oct 2019" data-cko="2019년 10월" data-full="img/life/uni101.webp"><img src="img/life/uni101-t.webp" width="600" height="600" alt="Alley between traditional Korean houses" loading="lazy"></button>
+</div></section>
+<section class="yr"><h2>2007 – 2018 <small><span class="en">Sinbanghak and Nuwon Elementary, Dobong Middle and Surak High School</span><span class="ko" lang="ko">신방학초등학교, 누원초등학교, 도봉중학교, 수락고등학교</span></small></h2><div class="grid">
+<button class="tile t" type="button" aria-label="High school graduation portrait with flowers" data-en="High school graduation portrait with flowers" data-ko="귀에 꽃을 꽂은 고등학교 졸업 사진" data-cen="Surak High School" data-cko="수락고등학교" data-full="img/life/high01.webp" style="grid-area:1/1/3/2"><img src="img/life/high01-t.webp" width="600" height="1210" alt="High school graduation portrait with flowers" loading="lazy"></button>
+<button class="tile" type="button" aria-label="Middle school graduation portrait with arms crossed" data-en="Middle school graduation portrait with arms crossed" data-ko="팔짱을 낀 중학교 졸업 사진" data-cen="Dobong Middle School" data-cko="도봉중학교" data-full="img/life/mid02.webp" style="grid-area:1/2/2/3"><img src="img/life/mid02-t.webp" width="600" height="600" alt="Middle school graduation portrait with arms crossed" loading="lazy"></button>
+<button class="tile" type="button" aria-label="Middle school group photo" data-en="Middle school group photo" data-ko="중학교 단체 사진" data-cen="Dobong Middle School" data-cko="도봉중학교" data-full="img/life/mid01.webp" style="grid-area:2/2/3/3"><img src="img/life/mid01-t.webp" width="600" height="600" alt="Middle school group photo" loading="lazy"></button>
+<button class="tile t" type="button" aria-label="Elementary school graduation portrait holding a book" data-en="Elementary school graduation portrait holding a book" data-ko="책을 펼쳐 든 초등학교 졸업 사진" data-cen="Nuwon Elementary School" data-cko="누원초등학교" data-full="img/life/elem01.webp" style="grid-area:1/3/3/4"><img src="img/life/elem01-t.webp" width="600" height="1210" alt="Elementary school graduation portrait holding a book" loading="lazy"></button>
+</div></section>
+</div>
 </main>
 </div>
-<dialog aria-label="Enlarged figure"><img alt=""></dialog>
+<dialog class="box" aria-label="Enlarged figure"><img alt=""></dialog>
+<dialog class="view" aria-label="Photo"><div class="stage"></div><p></p><button type="button" class="prev" aria-label="Previous">‹</button><button type="button" class="next" aria-label="Next">›</button><button type="button" class="shut" aria-label="Close">×</button></dialog>
 <script>
 (function(){
   var root=document.documentElement;
@@ -182,6 +261,7 @@ dialog img{display:block;max-width:94vw;max-height:92vh;cursor:zoom-out}
     document.title=l==='ko'?'최지웅 (Jiwoong Choi) | 국민대학교 FMCL':'Jiwoong Choi (최지웅) | FMCL, Kookmin University';
     document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.set===l)});
     document.querySelectorAll('.fig').forEach(function(b){var a=b.getAttribute('data-'+l);b.setAttribute('aria-label',a);b.querySelector('img').alt=a});
+    document.querySelectorAll('.tile').forEach(function(b){b.setAttribute('aria-label',b.getAttribute('data-'+l));var i=b.querySelector('img');if(i)i.alt=b.getAttribute('data-'+l)});
     if(save){try{localStorage.setItem('lang',l)}catch(x){}
       try{history.replaceState(null,'',location.pathname+(l==='ko'?'?lang=ko':'')+location.hash)}catch(x){}}
   }
@@ -200,12 +280,27 @@ dialog img{display:block;max-width:94vw;max-height:92vh;cursor:zoom-out}
       try{history.pushState(null,'','#'+id)}catch(x){} show(id,innerWidth>760)})});
   addEventListener('popstate',function(){show(location.hash.slice(1),true)});
   show(location.hash.slice(1));
-  var dlg=document.querySelector('dialog'),big=dlg.querySelector('img');
+  var dlg=document.querySelector('.box'),big=dlg.querySelector('img');
   document.querySelectorAll('.fig').forEach(function(b){b.addEventListener('click',function(){
     var i=b.querySelector('img');var s=i.currentSrc||i.src;big.src=b.full||s;big.alt=i.alt;dlg.showModal();
     if(b.dataset.full&&!b.full&&/\.avif$/.test(s)){var u=[],k;for(k=1;k<=+b.dataset.full;k++)u.push(fetch(s.replace(/\.avif$/,'-full-'+k+'.bin')).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}));
       Promise.all(u).then(function(p){b.full=URL.createObjectURL(new Blob(p,{type:'image/avif'}));if(dlg.open&&big.src===s)big.src=b.full}).catch(function(){})}})});
   dlg.addEventListener('click',function(){dlg.close()});
+  var tiles=[].slice.call(document.querySelectorAll('.tile')),view=document.querySelector('.view'),stage=view.querySelector('.stage'),at=0,sx=null;
+  function open(i){
+    at=(i+tiles.length)%tiles.length;var t=tiles[at],l=root.dataset.lang,e;
+    var m=t.querySelector('img');e=new Image();e.src=t.querySelector('source')?m.currentSrc||m.src:t.dataset.full;e.alt=t.getAttribute('data-'+l);
+    stage.replaceChildren(e);view.querySelector('p').textContent=t.getAttribute('data-c'+l);
+    if(!view.open){view.showModal();view.querySelector('.shut').focus()}
+  }
+  tiles.forEach(function(t,i){t.addEventListener('click',function(){open(i)})});
+  view.querySelector('.prev').onclick=function(){open(at-1)};view.querySelector('.next').onclick=function(){open(at+1)};
+  view.querySelector('.shut').onclick=function(){view.close()};
+  stage.addEventListener('click',function(e){if(e.target===stage)view.close()});
+  view.addEventListener('close',function(){stage.replaceChildren()});
+  view.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')open(at-1);if(e.key==='ArrowRight')open(at+1)});
+  view.addEventListener('touchstart',function(e){sx=e.touches.length===1?e.touches[0].clientX:null},{passive:true});
+  view.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)>50)open(at+(d<0?1:-1))});
   document.querySelector('.mode').addEventListener('click',function(){
     var r=document.documentElement,d=getComputedStyle(r).colorScheme==='dark'?'light':'dark';
     r.dataset.theme=d;try{localStorage.setItem('theme',d)}catch(x){}});
